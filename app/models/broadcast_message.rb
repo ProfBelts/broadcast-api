@@ -6,5 +6,16 @@ class BroadcastMessage < ApplicationRecord
   validates :body, presence: true
   validates :status, presence: true, inclusion: { in: %w[pending sent failed] }
 
-  enum :status, %w[pending sent failed], validate: true
+  # Add convenience methods if you want
+  def pending?
+    status == "pending"
+  end
+
+  def sent?
+    status == "sent"
+  end
+
+  def failed?
+    status == "failed"
+  end
 end

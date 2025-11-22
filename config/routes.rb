@@ -7,9 +7,19 @@ Rails.application.routes.draw do
 
   
     #LOGIN API
+ namespace :api do
+  namespace :v1 do
     post '/signup', to: 'users#create'
     post '/login', to: 'sessions#create'
 
+    
+    resources :broadcast_messages do
+      member do
+        post :send_broadcast
+      end
+    end
+  end
+end
 
   # Defines the root path route ("/")
   # root "posts#index"

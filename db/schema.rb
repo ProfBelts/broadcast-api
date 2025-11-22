@@ -10,17 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_22_202603) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_22_202810) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "broadcast_deliveries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "broadcast_id", null: false
+    t.uuid "broadcast_message_id", null: false
     t.datetime "created_at", null: false
     t.uuid "device_token_id", null: false
     t.string "status"
     t.datetime "updated_at", null: false
-    t.index ["broadcast_id"], name: "index_broadcast_deliveries_on_broadcast_id"
+    t.index ["broadcast_message_id"], name: "index_broadcast_deliveries_on_broadcast_message_id"
     t.index ["device_token_id"], name: "index_broadcast_deliveries_on_device_token_id"
   end
 
@@ -54,7 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_22_202603) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
-  add_foreign_key "broadcast_deliveries", "broadcast_messages", column: "broadcast_id"
+  add_foreign_key "broadcast_deliveries", "broadcast_messages"
   add_foreign_key "broadcast_deliveries", "device_tokens"
   add_foreign_key "broadcast_messages", "users"
   add_foreign_key "device_tokens", "users"
