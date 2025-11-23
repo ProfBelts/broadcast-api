@@ -50,5 +50,7 @@ group :development, :test do
 
   gem 'bcrypt', '~> 3.1.18'   # for password hashing
   gem 'jwt'                    # for token-based auth
+  gem 'rack-cors', require: 'rack/cors'
+
 
 end
