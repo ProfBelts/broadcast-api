@@ -12,10 +12,10 @@ Rails.application.routes.draw do
     post '/signup', to: 'users#create'
     post '/login', to: 'sessions#create'
 
-    
+    resources :device_tokens, only: [:create, :index]
     resources :broadcast_messages do
       member do
-        post :send_broadcast
+        post :send, action: :send_broadcast
       end
     end
   end
