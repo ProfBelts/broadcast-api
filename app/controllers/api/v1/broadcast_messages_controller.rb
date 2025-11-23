@@ -4,7 +4,7 @@ class Api::V1::BroadcastMessagesController < ApplicationController
 
 
     def index 
-        broadcasts = current_user.broadcast_messages
+        broadcasts = BroadcastMessage.all
         render json: broadcasts, status: :ok
     end
 
@@ -29,6 +29,8 @@ class Api::V1::BroadcastMessagesController < ApplicationController
 
     end
 
+
+    
     private 
 
      def set_broadcast_message
