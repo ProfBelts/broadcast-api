@@ -1,10 +1,10 @@
 class Api::V1::BroadcastMessagesController < ApplicationController
     before_action :authorized
-    before_action :set_broadcast_message, only: [:show]
+    before_action :set_broadcast_message, only: [:show, :update, :destroy]
 
 
     def index 
-        broadcasts = BroadcastMessage.all
+        broadcasts = current_user.broadcast_messages
         render json: broadcasts, status: :ok
     end
 
@@ -21,14 +21,27 @@ class Api::V1::BroadcastMessagesController < ApplicationController
             render json: { error: "Something went wrong: #{e.message}" }, status: :internal_server_error
   end
 
-    def show 
-        render json: @broadcast_message, status: :ok
-    end
+  def show
+        broadcast = current_user.broadcast_messages.find(params[:id])
+        render json: broadcast, status: :ok
+    
+    rescue ActiveRecord::RecordNotFound
+        render json: { error: "Broadcast not found" }, status: :not_found
+  end
+  
 
-    def update 
-
-    end
-
+    def update
+        if @broadcast_message.update(broadcast_message_params)
+          render json: @broadcast_message, status: :ok
+        else
+          render json: { errors: @broadcast_message.errors.full_messages }, status: :unprocessable_entity
+        end
+      end
+    
+      def destroy
+        @broadcast_message.destroy
+        render json: { message: "Broadcast deleted successfully" }, status: :ok
+      end
 
     
     private 
