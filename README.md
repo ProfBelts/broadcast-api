@@ -1,6 +1,6 @@
 # Broadcast API (Rails 8)
 
-This is a Ruby on Rails API used for managing users, device tokens, and sending broadcast notifications through Firebase Cloud Messaging (FCM).
+This is a Ruby on Rails API used for managing users, device tokens, and sending broadcast messages.
 
 ---
 
