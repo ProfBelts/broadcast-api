@@ -48,7 +48,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem 'bcrypt', '~> 3.1.18'   # for password hashing
+  gem 'bcrypt', '~> 3.1.21'   # for password hashing
   gem 'jwt'                    # for token-based auth
   gem 'rack-cors', require: 'rack/cors'
 
